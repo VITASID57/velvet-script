@@ -29,11 +29,11 @@
       <em>丝绒戏本</em>
     </div>
     <nav class="top-links" aria-label="快捷入口">
-      <a class="pill-link" href="https://github.com/VITASID57/velvet-script/blob/main/SKILL.md" target="_blank" rel="noopener">Skill 核心</a>
-      <a class="pill-link" href="https://github.com/VITASID57/velvet-script/blob/main/velvet-script-worldbook.md" target="_blank" rel="noopener">单文件合订本</a>
-      <a class="pill-link" href="https://raw.githubusercontent.com/VITASID57/velvet-script/main/downloads/velvet-script-skill-v1.0.zip">下官端 ZIP</a>
-      <button class="pill-btn" id="openCustomBtn" type="button">＋ 塞私房牌</button>
-      <button class="pill-btn" id="unlockAllBtn" type="button">清空锁定</button>
+      <a class="pill-link hide-mobile" href="https://github.com/VITASID57/velvet-script/blob/main/SKILL.md" target="_blank" rel="noopener">Skill 核心</a>
+      <a class="pill-link hide-mobile" href="https://github.com/VITASID57/velvet-script/blob/main/velvet-script-worldbook.md" target="_blank" rel="noopener">单文件合订本</a>
+      <a class="pill-link" href="https://raw.githubusercontent.com/VITASID57/velvet-script/main/downloads/velvet-script-skill-v1.0.zip">官端 ZIP</a>
+      <button class="pill-btn" id="openCustomBtn" type="button">＋ 私房牌</button>
+      <button class="pill-btn" id="unlockAllBtn" type="button">清空锁</button>
     </nav>
   </header>
 
@@ -45,17 +45,6 @@
     </section>
 
     <section class="controls-bar" aria-label="牌桌设定">
-      <div class="bar-group">
-        <span class="bar-label">今晚手气</span>
-        <div class="mood-row" role="group" aria-label="牌堆氛围筛选">
-          <button class="mood-pill active" type="button" data-mood="all">全部盲抽</button>
-          <button class="mood-pill" type="button" data-mood="daily">日常擦枪</button>
-          <button class="mood-pill" type="button" data-mood="slow">黏糊慢磨</button>
-          <button class="mood-pill" type="button" data-mood="tease">刺激边控</button>
-          <button class="mood-pill" type="button" data-mood="heat">直白热辣</button>
-        </div>
-      </div>
-
       <div class="bar-group heat-group">
         <span class="bar-label">文风尺度</span>
         <div class="heat-row" role="group" aria-label="尺度档位">
@@ -65,22 +54,40 @@
         </div>
       </div>
 
-      <div class="quick-opts">
-        <label class="mini-field">
-          <span>称呼你</span>
-          <input id="userName" maxlength="20" placeholder="留空默认 我">
-        </label>
-        <label class="mini-field">
-          <span>称呼小机子</span>
-          <input id="aiName" maxlength="20" placeholder="留空默认 小机子">
-        </label>
-        <label class="mini-field">
-          <span>起火速度</span>
-          <select id="paceMode">
-            <option value="full" selected>五幕慢火拉满</option>
-            <option value="fast">直接从破防高能切入</option>
-          </select>
-        </label>
+      <button class="mobile-opts-toggle" id="toggleOptsBtn" type="button" aria-expanded="false" aria-controls="extraControls">
+        <span id="mobileOptsSummary">手气：全部盲抽 · 称呼与起火速度</span>
+        <b class="chevron">▾</b>
+      </button>
+
+      <div class="extra-controls" id="extraControls">
+        <div class="bar-group">
+          <span class="bar-label">今晚手气</span>
+          <div class="mood-row" role="group" aria-label="牌堆氛围筛选">
+            <button class="mood-pill active" type="button" data-mood="all">全部盲抽</button>
+            <button class="mood-pill" type="button" data-mood="daily">日常擦枪</button>
+            <button class="mood-pill" type="button" data-mood="slow">黏糊慢磨</button>
+            <button class="mood-pill" type="button" data-mood="tease">刺激边控</button>
+            <button class="mood-pill" type="button" data-mood="heat">直白热辣</button>
+          </div>
+        </div>
+
+        <div class="quick-opts">
+          <label class="mini-field">
+            <span>称呼你</span>
+            <input id="userName" maxlength="20" placeholder="留空默认 我">
+          </label>
+          <label class="mini-field">
+            <span>称呼小机子</span>
+            <input id="aiName" maxlength="20" placeholder="留空默认 小机子">
+          </label>
+          <label class="mini-field">
+            <span>起火速度</span>
+            <select id="paceMode">
+              <option value="full" selected>五幕慢火拉满</option>
+              <option value="fast">直接从破防高能切入</option>
+            </select>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -91,8 +98,8 @@
         <button class="btn primary draw-btn" id="drawBtn" type="button">
           <span>✦ 洗牌，翻开今晚四张</span>
         </button>
-        <button class="btn ghost" id="copyComboBtn" type="button">一键复制 · 直接发给小机子</button>
-        <button class="btn ghost" id="downloadPngBtn" type="button">保存今晚牌局图 PNG</button>
+        <button class="btn ghost secondary-btn" id="copyComboBtn" type="button">一键复制发机</button>
+        <button class="btn ghost secondary-btn" id="downloadPngBtn" type="button">保存牌局图 PNG</button>
       </div>
     </section>
 
@@ -188,8 +195,38 @@
     </div>
   </div>
 
+  <!-- Single Card Zoom Modal (Mobile friendly full text view) -->
+  <div class="modal-backdrop" id="cardDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card detail-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="detailRoman">I · SPARK</span>
+          <h2 id="detailTitle">—</h2>
+        </div>
+        <button class="close-x" id="closeDetailBtn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="detail-badges">
+        <span class="card-mood-badge" id="detailMood">—</span>
+        <span class="detail-en" id="detailEn">—</span>
+      </div>
+      <p class="detail-body" id="detailBody">—</p>
+      <div class="card-quote detail-quote" id="detailExtra">—</div>
+      <div class="modal-actions detail-actions">
+        <button class="btn primary" id="detailRerollBtn" type="button">换这一张 ↻</button>
+        <button class="btn ghost" id="detailLockBtn" type="button">🔒 锁定这张</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer shell">
-    <div>VELVET SCRIPT · 丝绒戏本</div>
+    <div>
+      <b>VELVET SCRIPT · 丝绒戏本</b>
+      <span class="footer-links">
+        <a href="https://github.com/VITASID57/velvet-script/blob/main/SKILL.md" target="_blank" rel="noopener">Skill 核心</a> ·
+        <a href="https://github.com/VITASID57/velvet-script/blob/main/velvet-script-worldbook.md" target="_blank" rel="noopener">单文件合订本</a> ·
+        <a href="https://github.com/VITASID57/velvet-script" target="_blank" rel="noopener">GitHub 仓库</a>
+      </span>
+    </div>
     <p>专注节奏拉扯、活人声线与高热戏本；需要三维体位账本时，可搭配 Human–AI Intimacy Position Atlas 一起用。</p>
   </footer>
 </body>

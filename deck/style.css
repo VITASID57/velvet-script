@@ -203,6 +203,13 @@ a { color: inherit; }
   box-shadow: inset 0 0 18px #eb7a9d24;
 }
 
+.mobile-opts-toggle {
+  display: none;
+}
+.extra-controls {
+  display: grid;
+  gap: 16px;
+}
 .quick-opts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -445,7 +452,12 @@ a { color: inherit; }
   text-wrap: pretty;
 }
 
+.slot-actions {
+  display: flex;
+  gap: 6px;
+}
 .reroll-btn {
+  flex: 1;
   min-height: 36px;
   border-radius: 12px;
   border: 1px solid var(--line);
@@ -455,7 +467,20 @@ a { color: inherit; }
   cursor: pointer;
   transition: border-color .18s var(--tactile-smooth), color .18s var(--tactile-smooth), transform .14s var(--tactile-press);
 }
-.reroll-btn:active { transform: scale(0.97); }
+.detail-btn {
+  display: none;
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #220d18;
+  color: var(--gold-soft);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reroll-btn:active,
+.detail-btn:active { transform: scale(0.97); }
 .reroll-btn:hover { border-color: var(--gold); color: #fff; }
 
 /* Draw bar */
@@ -665,6 +690,43 @@ a { color: inherit; }
   cursor: pointer;
 }
 
+.detail-card {
+  width: min(440px, 100%);
+}
+.detail-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.detail-en {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.detail-body {
+  margin: 0 0 16px;
+  color: #f0e3e7;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.detail-quote {
+  font-size: 13.5px;
+  margin-bottom: 20px;
+}
+.detail-actions .btn { flex: 1 1 140px; }
+
+.footer-links {
+  margin-left: 10px;
+  color: var(--muted);
+}
+.footer-links a {
+  text-decoration: none;
+  border-bottom: 1px dashed #e6bf8045;
+}
+.footer-links a:hover { color: var(--gold-soft); }
+
 /* Footer */
 .footer {
   padding: 24px 0 42px;
@@ -725,30 +787,220 @@ a { color: inherit; }
   .card-scene, .card-3d { min-height: 356px; }
 }
 
-/* Mobile */
+/* Mobile: Single-screen 2x2 Velvet Table */
 @media (max-width: 640px) {
-  .shell { width: min(100% - 24px, 1240px); }
-  .topbar { padding: 10px 0; }
-  .top-links { width: 100%; justify-content: flex-start; gap: 7px; }
-  .pill-link, .pill-btn { min-height: 34px; padding: 0 11px; font-size: 12px; }
-  .hero { padding: 28px 0 20px; }
-  .hero h1 { font-size: 32px; }
-  .hero-desc { font-size: 14px; }
-  .hero-desc br { display: none; }
-  .controls-bar { padding: 16px; gap: 14px; }
-  .bar-group { justify-content: flex-start; }
-  .mood-row, .heat-row { justify-content: flex-start; }
-  .quick-opts, .modal-grid { grid-template-columns: 1fr; }
-  .deck-grid { grid-template-columns: 1fr; gap: 18px; }
-  .card-scene, .card-3d { min-height: 336px; }
-  .draw-bar { flex-direction: column; }
-  .draw-bar .btn { width: 100%; }
-  .combo-banner { padding: 20px 16px; }
-  .opener-panel, .prompt-panel { padding: 20px 16px; }
+  .shell { width: min(100% - 20px, 1240px); }
+  .hide-mobile { display: none !important; }
+  .topbar {
+    min-height: 52px;
+    padding: 8px 0;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .brand b { display: none; }
+  .brand em {
+    border-left: 0;
+    padding-left: 0;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: .06em;
+  }
+  .top-links {
+    width: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .pill-link, .pill-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+
+  .hero {
+    padding: 12px 0 10px;
+    text-align: left;
+  }
+  .hero .eyebrow {
+    font-size: 9.5px;
+    letter-spacing: .14em;
+  }
+  .hero h1 {
+    margin: 4px 0 0;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .hero h1 br { display: none; }
+  .hero-desc { display: none; }
+
+  .controls-bar {
+    margin: 4px 0 12px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+  .bar-group { justify-content: space-between; gap: 6px; }
+  .heat-group .bar-label { display: none; }
+  .heat-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .heat-pill {
+    min-height: 34px;
+    padding: 0 6px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .mobile-opts-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #e6bf8024;
+    background: #12060c;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .mobile-opts-toggle .chevron {
+    color: var(--gold);
+    transition: transform .18s var(--tactile-smooth);
+  }
+  .mobile-opts-toggle[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+  }
+  .extra-controls {
+    display: none;
+    gap: 12px;
+    padding-top: 6px;
+  }
+  .extra-controls.is-open {
+    display: grid;
+  }
+  .mood-row { justify-content: flex-start; gap: 6px; }
+  .mood-pill { min-height: 32px; padding: 0 11px; font-size: 12px; }
+  .quick-opts, .modal-grid { grid-template-columns: 1fr; gap: 10px; padding-top: 10px; }
+
+  /* Compact 2x2 single-screen tarot grid */
+  .table-stage { margin-bottom: 18px; }
+  .deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tarot-slot { gap: 5px; }
+  .slot-meta { padding: 0 1px; }
+  .slot-meta > span {
+    font-size: 9.5px;
+    letter-spacing: .1em;
+  }
+  .lock-btn {
+    min-height: 24px;
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+  .card-scene,
+  .card-3d {
+    min-height: 196px;
+  }
+  .card-face { border-radius: 15px; }
+  .card-back {
+    padding: 10px;
+    box-shadow: 0 12px 28px #00000066, inset 0 0 0 5px #13070d, inset 0 0 0 6px #e6bf8033;
+  }
+  .back-ornament {
+    width: 112px;
+    height: 146px;
+    padding: 14px 8px;
+    gap: 4px;
+  }
+  .back-ornament span { font-size: 18px; }
+  .back-ornament b { font-size: 13.5px; }
+  .back-ornament small { font-size: 10px; }
+
+  .card-front {
+    padding: 11px 10px 10px;
+  }
+  .card-top { gap: 4px; }
+  .card-roman { font-size: 8.5px; letter-spacing: .08em; }
+  .card-mood-badge {
+    padding: 2px 6px;
+    font-size: 9.5px;
+  }
+  .card-title {
+    margin: 7px 0 4px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .card-en { display: none; }
+  .card-body {
+    flex: none;
+    margin: 2px 0 8px;
+    font-size: 11.5px;
+    line-height: 1.48;
+    max-height: calc(1.48em * 3);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-quote {
+    margin-top: auto;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 10.5px;
+    line-height: 1.42;
+  }
+  .card-quote span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: calc(1.42em * 2);
+  }
+
+  .slot-actions { gap: 5px; }
+  .reroll-btn {
+    min-height: 30px;
+    border-radius: 9px;
+    font-size: 11.5px;
+  }
+  .detail-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+  /* Thumb-zone draw bar */
+  .draw-bar {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .draw-bar .draw-btn {
+    grid-column: 1 / -1;
+    min-width: 0;
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .draw-bar .secondary-btn {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .combo-banner { padding: 18px 15px; gap: 14px; }
+  .combo-banner h2, .panel-head h2 { font-size: 19px; }
+  .opener-panel, .prompt-panel { padding: 18px 15px; }
+  .opener-box { padding: 14px 15px; font-size: 14px; }
+  .prompt-panel pre { padding: 15px; font-size: 13px; }
   .compact-btn { width: 100%; }
   .prompt-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .prompt-tabs .tab-btn { width: 100%; padding: 0 8px; font-size: 12px; }
   .modal-card { padding: 20px 16px; }
   .modal-actions .btn { flex: 1 1 100%; }
   .footer { flex-direction: column; gap: 8px; }
+  .footer-links { display: block; margin: 6px 0 0; }
 }

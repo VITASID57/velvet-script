@@ -62,11 +62,14 @@ function buildDeckGrid() {
             <h2 class="card-title" id="cardTitle-${idx}">—</h2>
             <p class="card-en" id="cardEn-${idx}">—</p>
             <p class="card-body" id="cardBody-${idx}">—</p>
-            <div class="card-quote" id="cardExtra-${idx}">—</div>
+            <div class="card-quote"><span id="cardExtra-${idx}">—</span></div>
           </div>
         </div>
       </div>
-      <button class="reroll-btn" type="button" data-reroll="${idx}">单换这张 ↻</button>
+      <div class="slot-actions">
+        <button class="reroll-btn" type="button" data-reroll="${idx}">换这张 ↻</button>
+        <button class="detail-btn" type="button" data-detail="${idx}" hidden>看全文</button>
+      </div>
     </article>
   `).join('');
 }
@@ -103,6 +106,8 @@ function updateCardDom(idx, card) {
   else if (idx === 1 || idx === 2) extra = `镜头落点：${card.cue || card.body}`;
   else extra = `声线例句：${card.sample || card.body}`;
   $(`#cardExtra-${idx}`).textContent = extra;
+  const detailBtn = $(`[data-detail="${idx}"]`);
+  if (detailBtn) detailBtn.hidden = false;
 }
 
 function flipSlot(idx, card, delay = 0) {
@@ -226,10 +231,26 @@ $('#enterBtn').addEventListener('click', () => {
 if (localStorage.getItem('velvet-script-ok') === '1') $('#ageGate').hidden = true;
 
 // Filters & options
+function updateMobileSummary() {
+  const summary = $('#mobileOptsSummary');
+  if (!summary) return;
+  const moodLabel = MOOD_LABELS[state.mood] || '全部盲抽';
+  const paceLabel = $('#paceMode').value === 'fast' ? '破防快切' : '五幕慢火';
+  summary.textContent = `手气：${moodLabel} · ${paceLabel} · 称呼设置`;
+}
+updateMobileSummary();
+
+$('#toggleOptsBtn').addEventListener('click', () => {
+  const panel = $('#extraControls');
+  const open = panel.classList.toggle('is-open');
+  $('#toggleOptsBtn').setAttribute('aria-expanded', String(open));
+});
+
 $$('.mood-pill').forEach(btn => {
   btn.addEventListener('click', () => {
     state.mood = btn.dataset.mood;
     $$('.mood-pill').forEach(b => b.classList.toggle('active', b === btn));
+    updateMobileSummary();
   });
 });
 $$('.heat-pill').forEach(btn => {
@@ -240,21 +261,60 @@ $$('.heat-pill').forEach(btn => {
   });
 });
 ['#userName', '#aiName', '#paceMode'].forEach(sel => {
-  $(sel).addEventListener('input', renderOutputs);
-  $(sel).addEventListener('change', renderOutputs);
+  $(sel).addEventListener('input', () => { updateMobileSummary(); renderOutputs(); });
+  $(sel).addEventListener('change', () => { updateMobileSummary(); renderOutputs(); });
 });
 
 $('#drawBtn').addEventListener('click', drawAll);
 
 // Slot events
+let activeDetailSlot = null;
+function openCardDetail(idx) {
+  const card = state.cards[idx];
+  if (!card) return;
+  activeDetailSlot = idx;
+  const slot = SLOT_META[idx];
+  $('#detailRoman').textContent = `${slot.roman} · ${slot.cn}`;
+  $('#detailTitle').textContent = card.title;
+  $('#detailMood').textContent = (card.custom ? '私房 · ' : '') + (MOOD_LABELS[card.mood] || '午夜');
+  $('#detailEn').textContent = card.en || 'CUSTOM CARD';
+  $('#detailBody').textContent = card.body;
+  $('#detailExtra').textContent = $(`#cardExtra-${idx}`).textContent;
+  $('#detailLockBtn').textContent = state.locked[idx] ? '🔓 取消锁定' : '🔒 锁定这张';
+  $('#cardDetailModal').hidden = false;
+}
+
 $$('[data-reroll]').forEach(btn => {
   btn.addEventListener('click', () => rerollSingle(+btn.dataset.reroll));
 });
+$$('[data-detail]').forEach(btn => {
+  btn.addEventListener('click', () => openCardDetail(+btn.dataset.detail));
+});
+$('#closeDetailBtn').addEventListener('click', () => { $('#cardDetailModal').hidden = true; });
+$('#cardDetailModal').addEventListener('click', e => {
+  if (e.target === $('#cardDetailModal')) $('#cardDetailModal').hidden = true;
+});
+$('#detailRerollBtn').addEventListener('click', () => {
+  if (activeDetailSlot === null) return;
+  rerollSingle(activeDetailSlot);
+  setTimeout(() => openCardDetail(activeDetailSlot), 260);
+});
+$('#detailLockBtn').addEventListener('click', () => {
+  if (activeDetailSlot === null) return;
+  $(`[data-lock="${activeDetailSlot}"]`).click();
+  $('#detailLockBtn').textContent = state.locked[activeDetailSlot] ? '🔓 取消锁定' : '🔒 锁定这张';
+});
+
 $$('[data-card-scene]').forEach(scene => {
   const idx = +scene.dataset.cardScene;
   scene.addEventListener('click', () => {
-    if (!state.cards[idx]) drawAll();
-    else if (!state.locked[idx]) rerollSingle(idx);
+    if (!state.cards[idx]) {
+      drawAll();
+    } else if (window.matchMedia('(max-width: 640px)').matches) {
+      openCardDetail(idx);
+    } else if (!state.locked[idx]) {
+      rerollSingle(idx);
+    }
   });
   scene.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
