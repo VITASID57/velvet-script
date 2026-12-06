@@ -1,0 +1,13 @@
+{
+  "name": "velvet-script",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Velvet Script: Adult intimacy dramatic writing Skill, 108-card 3D tarot drawer, worldbook, and zero-dependency MCP server.",
+  "bin": {
+    "velvet-script-mcp": "./mcp-server.js"
+  },
+  "scripts": {
+    "mcp": "node ./mcp-server.js"
+  },
+  "license": "MIT"
+}

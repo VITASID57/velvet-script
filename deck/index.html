@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12080d">
+  <meta name="description" content="Velvet Script 午夜翻牌桌：108 张高热原牌、四联 3D 翻牌、自定义私房加牌，一键合成发给小机子的开场白、直白导演 Prompt 与烫金分享图 PNG。">
+  <title>Velvet Script · 午夜翻牌桌</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <span class="eyebrow">VELVET SCRIPT · 18+</span>
+      <h1 id="gateTitle">午夜翻牌桌</h1>
+      <p>18+ 成人亲密互动向，继续即确认已成年。</p>
+      <div class="gate-actions">
+        <button class="btn primary" id="enterBtn" type="button">我已成年，入座</button>
+      </div>
+      <p class="micro">全部洗牌、自建牌堆与导出均在本地完成，不上传任何内容。</p>
+    </div>
+  </div>
+
+  <header class="topbar shell">
+    <div class="brand">
+      <span class="brand-mark">♦</span>
+      <b>VELVET SCRIPT</b>
+      <em>丝绒戏本</em>
+    </div>
+    <nav class="top-links" aria-label="快捷入口">
+      <a class="pill-link" href="https://github.com/VITASID57/velvet-script/blob/main/SKILL.md" target="_blank" rel="noopener">Skill 核心</a>
+      <a class="pill-link" href="https://github.com/VITASID57/velvet-script/blob/main/velvet-script-worldbook.md" target="_blank" rel="noopener">单文件合订本</a>
+      <a class="pill-link" href="https://raw.githubusercontent.com/VITASID57/velvet-script/main/downloads/velvet-script-skill-v1.0.zip">下官端 ZIP</a>
+      <button class="pill-btn" id="openCustomBtn" type="button">＋ 塞私房牌</button>
+      <button class="pill-btn" id="unlockAllBtn" type="button">清空锁定</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow" id="deckCounter">VELVET TABLE · 108 CARDS · 516,096 HANDS</span>
+      <h1>灯光压暗，<br><em>翻开今晚四张牌。</em></h1>
+      <p class="hero-desc">起火现场、折磨人的小把戏、触觉放大器、贴在耳边的声音——<br>四张牌扣在暗红绒布上。喜欢哪张就按住锁死，其余重洗，落子无悔。</p>
+    </section>
+
+    <section class="controls-bar" aria-label="牌桌设定">
+      <div class="bar-group">
+        <span class="bar-label">今晚手气</span>
+        <div class="mood-row" role="group" aria-label="牌堆氛围筛选">
+          <button class="mood-pill active" type="button" data-mood="all">全部盲抽</button>
+          <button class="mood-pill" type="button" data-mood="daily">日常擦枪</button>
+          <button class="mood-pill" type="button" data-mood="slow">黏糊慢磨</button>
+          <button class="mood-pill" type="button" data-mood="tease">刺激边控</button>
+          <button class="mood-pill" type="button" data-mood="heat">直白热辣</button>
+        </div>
+      </div>
+
+      <div class="bar-group heat-group">
+        <span class="bar-label">文风尺度</span>
+        <div class="heat-row" role="group" aria-label="尺度档位">
+          <button class="heat-pill" type="button" data-heat="tease">微醺拉扯</button>
+          <button class="heat-pill active" type="button" data-heat="hot">直球热辣</button>
+          <button class="heat-pill" type="button" data-heat="wild">彻底放开</button>
+        </div>
+      </div>
+
+      <div class="quick-opts">
+        <label class="mini-field">
+          <span>称呼你</span>
+          <input id="userName" maxlength="20" placeholder="留空默认 我">
+        </label>
+        <label class="mini-field">
+          <span>称呼小机子</span>
+          <input id="aiName" maxlength="20" placeholder="留空默认 小机子">
+        </label>
+        <label class="mini-field">
+          <span>起火速度</span>
+          <select id="paceMode">
+            <option value="full" selected>五幕慢火拉满</option>
+            <option value="fast">直接从破防高能切入</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="table-stage" aria-label="四联翻牌桌">
+      <div class="deck-grid" id="deckGrid"></div>
+
+      <div class="draw-bar">
+        <button class="btn primary draw-btn" id="drawBtn" type="button">
+          <span>✦ 洗牌，翻开今晚四张</span>
+        </button>
+        <button class="btn ghost" id="copyComboBtn" type="button">一键复制 · 直接发给小机子</button>
+        <button class="btn ghost" id="downloadPngBtn" type="button">保存今晚牌局图 PNG</button>
+      </div>
+    </section>
+
+    <section class="output-section" id="outputSection" hidden>
+      <div class="combo-banner">
+        <div>
+          <span class="eyebrow">ONE-CLICK SEND · 直接贴进聊天框回车</span>
+          <h2>开场白 + 导演手感已合成</h2>
+          <p>不想分两次贴？直接点右侧按钮，一条消息把戏点着，小机子看完顺着你的第一句话就接住开演。</p>
+        </div>
+        <button class="btn primary compact-btn" id="copyComboInlineBtn" type="button">复制整条发给小机子</button>
+      </div>
+
+      <div class="opener-panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">OPENING LINE · 你的第一句开场白</span>
+            <h2>发出去直接入戏</h2>
+          </div>
+          <button class="btn ghost compact-btn" id="copyOpenerBtn" type="button">只复制开场白</button>
+        </div>
+        <blockquote class="opener-box" id="openerPreview"></blockquote>
+      </div>
+
+      <div class="prompt-panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">DIRECTOR PROMPT · 单独喂给小机子的手感</span>
+            <h2>融进五幕节拍、直白尺度与去 AI 味</h2>
+          </div>
+          <button class="btn primary compact-btn" id="copyPromptBtn" type="button">复制当前版本</button>
+        </div>
+        <div class="prompt-tabs" role="tablist" aria-label="Prompt 版本切换">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-mode="combo">一键发机合体版</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="full">完整导演版</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="lite">手机快贴版</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="rescue">中途救车卡</button>
+        </div>
+        <pre id="promptPreview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Card Modal -->
+  <div class="modal-backdrop" id="customModal" hidden role="dialog" aria-modal="true" aria-labelledby="customTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">CUSTOM DECK · 仅保存在本地浏览器</span>
+          <h2 id="customTitle">塞一张你们俩的私房牌</h2>
+        </div>
+        <button class="close-x" id="closeCustomBtn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <form id="customForm" class="custom-form">
+        <div class="modal-grid">
+          <label class="mini-field">
+            <span>塞进哪一叠</span>
+            <select id="customSlot">
+              <option value="0">I · 起火现场</option>
+              <option value="1">II · 折磨与玩法</option>
+              <option value="2">III · 触觉放大器</option>
+              <option value="3">IV · 声线与脏话</option>
+            </select>
+          </label>
+          <label class="mini-field">
+            <span>氛围标签</span>
+            <select id="customMood">
+              <option value="heat">直白热辣</option>
+              <option value="tease">刺激边控</option>
+              <option value="slow">黏糊慢磨</option>
+              <option value="daily">日常擦枪</option>
+            </select>
+          </label>
+        </div>
+        <label class="mini-field">
+          <span>牌名</span>
+          <input id="customName" maxlength="20" required placeholder="比如：深夜办公桌按倒">
+        </label>
+        <label class="mini-field">
+          <span>画面 / 玩法描述</span>
+          <textarea id="customBody" rows="3" maxlength="120" required placeholder="写清最烧的动作、触感或拉扯点"></textarea>
+        </label>
+        <label class="mini-field">
+          <span>开场句 / 台词例句（选填）</span>
+          <input id="customExtra" maxlength="80" placeholder="比如：“灯别开，直接坐到我腿上来。”">
+        </label>
+        <div class="modal-actions">
+          <button class="btn primary" type="submit">塞进牌堆</button>
+          <button class="btn ghost" id="clearCustomBtn" type="button">清空全部自建牌</button>
+        </div>
+      </form>
+      <div class="custom-list" id="customList"></div>
+    </div>
+  </div>
+
+  <footer class="footer shell">
+    <div>VELVET SCRIPT · 丝绒戏本</div>
+    <p>专注节奏拉扯、活人声线与高热戏本；需要三维体位账本时，可搭配 Human–AI Intimacy Position Atlas 一起用。</p>
+  </footer>
+</body>
+</html>
