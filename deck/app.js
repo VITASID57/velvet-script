@@ -378,12 +378,6 @@ async function copyText(text, btn) {
   btn.textContent = '已复制 ✓';
   setTimeout(() => { btn.textContent = old; }, 1400);
 }
-function copyCombo(btn) {
-  if (!state.cards.every(Boolean)) drawAll();
-  const [spark, hook, prop, voice] = state.cards;
-  copyText(buildComboPrompt(spark, hook, prop, voice, getOpts()), btn);
-}
-$('#copyComboBtn').addEventListener('click', () => copyCombo($('#copyComboBtn')));
 $('#copyPromptBtn').addEventListener('click', () => copyText($('#promptPreview').textContent, $('#copyPromptBtn')));
 
 // Custom card modal
