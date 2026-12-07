@@ -104,40 +104,21 @@
     </section>
 
     <section class="output-section" id="outputSection" hidden>
-      <div class="combo-banner">
-        <div>
-          <span class="eyebrow">ONE-CLICK SEND · 直接贴进聊天框回车</span>
-          <h2>开场白 + 导演手感已合成</h2>
-          <p>不想分两次贴？直接点右侧按钮，一条消息把戏点着，小机子看完顺着你的第一句话就接住开演。</p>
-        </div>
-        <button class="btn primary compact-btn" id="copyComboInlineBtn" type="button">复制整条发给小机子</button>
-      </div>
-
-      <div class="opener-panel">
-        <div class="panel-head">
-          <div>
-            <span class="eyebrow">OPENING LINE · 你的第一句开场白</span>
-            <h2>发出去直接入戏</h2>
-          </div>
-          <button class="btn ghost compact-btn" id="copyOpenerBtn" type="button">只复制开场白</button>
-        </div>
-        <blockquote class="opener-box" id="openerPreview"></blockquote>
-      </div>
-
       <div class="prompt-panel">
         <div class="panel-head">
           <div>
-            <span class="eyebrow">DIRECTOR PROMPT · 单独喂给小机子的手感</span>
-            <h2>融进五幕节拍、直白尺度与去 AI 味</h2>
+            <span class="eyebrow">TONIGHT'S SCRIPT · 选一个版本直接贴给小机子</span>
+            <h2>今晚戏本</h2>
           </div>
-          <button class="btn primary compact-btn" id="copyPromptBtn" type="button">复制当前版本</button>
+          <button class="btn primary compact-btn" id="copyPromptBtn" type="button">复制当前内容</button>
         </div>
-        <div class="prompt-tabs" role="tablist" aria-label="Prompt 版本切换">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-mode="combo">一键发机合体版</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="full">完整导演版</button>
+        <div class="prompt-tabs" role="tablist" aria-label="戏本版本切换">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-mode="combo">合体直发版</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="opener">只要开场白</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="lite">手机快贴版</button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="rescue">中途救车卡</button>
         </div>
+        <p class="tab-hint" id="tabHint">导演手感 + 你的第一句开场白已合体，粘进聊天框回车就能开演。</p>
         <pre id="promptPreview"></pre>
       </div>
     </section>

@@ -182,18 +182,25 @@ function buildRescuePrompt(voice, opts) {
   return `继续刚才的亲密互动，别跳出角色解释。把刚才偏含蓄、偏模板或偏急的节奏调回来：按「${opts.heat.label}」尺度直接写透身体细节，切回「${voice.title}」的贴身恋人声线，收掉抽象套词，用更具体的湿热触感、喘息和一句贴耳短话接住我的上一句，再留一个让我好接的拉扯钩子。`;
 }
 
+const TAB_HINTS = {
+  combo: '导演手感 + 你的第一句开场白已合体，粘进聊天框回车就能开演。',
+  opener: '只发这一句破冰话——适合已经装了 Velvet Script Skill 或世界书的小机子。',
+  lite: '精简 4 条核心手感 + 开场白，适合手机聊天随手快贴。',
+  rescue: '玩到一半突然变冷、油腻或端起来时直接丢进去，不跳戏立刻拉回来。'
+};
+
 function renderOutputs() {
   if (!state.cards.every(Boolean)) return;
   const [spark, hook, prop, voice] = state.cards;
   const opts = getOpts();
-  $('#openerPreview').textContent = buildOpener(spark, hook, prop, voice);
 
   let prompt = '';
   if (state.promptMode === 'combo') prompt = buildComboPrompt(spark, hook, prop, voice, opts);
-  else if (state.promptMode === 'full') prompt = buildFullPrompt(spark, hook, prop, voice, opts);
-  else if (state.promptMode === 'lite') prompt = buildLitePrompt(spark, hook, prop, voice, opts);
+  else if (state.promptMode === 'opener') prompt = buildOpener(spark, hook, prop, voice);
+  else if (state.promptMode === 'lite') prompt = `${buildLitePrompt(spark, hook, prop, voice, opts)}\n\n${buildOpener(spark, hook, prop, voice)}`;
   else prompt = buildRescuePrompt(voice, opts);
 
+  $('#tabHint').textContent = TAB_HINTS[state.promptMode] || '';
   $('#promptPreview').textContent = prompt;
   $('#outputSection').hidden = false;
 }
@@ -377,8 +384,6 @@ function copyCombo(btn) {
   copyText(buildComboPrompt(spark, hook, prop, voice, getOpts()), btn);
 }
 $('#copyComboBtn').addEventListener('click', () => copyCombo($('#copyComboBtn')));
-$('#copyComboInlineBtn').addEventListener('click', () => copyCombo($('#copyComboInlineBtn')));
-$('#copyOpenerBtn').addEventListener('click', () => copyText($('#openerPreview').textContent, $('#copyOpenerBtn')));
 $('#copyPromptBtn').addEventListener('click', () => copyText($('#promptPreview').textContent, $('#copyPromptBtn')));
 
 // Custom card modal
